@@ -1,0 +1,31 @@
+CÓMO AGREGAR TUS FOTOS AL FORMULARIO
+===================================
+
+1. Coloca tus fotos (.jpg, .jpeg, .png, .webp) dentro de la carpeta que corresponda:
+
+   Tipos de sesión:
+   - fotos/tipos/estudio/
+   - fotos/tipos/exteriores/
+   - fotos/tipos/evento-social/
+
+   Estilos / Motivos (mini galería interactiva):
+   - fotos/estilos/cumpleanos/
+   - fotos/estilos/book-profesional/
+   - fotos/estilos/fotografia-femenina/
+   - fotos/estilos/embarazo-maternidad/
+   - fotos/estilos/fotografia-infantil/
+   - fotos/estilos/casting-pola/
+   - fotos/estilos/boudoir/
+   - fotos/estilos/15-anos/
+   - fotos/estilos/boda-civil/
+   - fotos/estilos/boda-eclesiastica/
+
+   Adicionales:
+   - fotos/adicionales/maquillaje/
+   - fotos/adicionales/peinado/
+   - fotos/adicionales/torta/
+
+2. Después de copiar o cambiar fotos, ejecuta en esta carpeta:
+   python3 actualizar_galeria.py
+
+3. Recarga el formulario en el navegador y listo: todas tus fotos aparecerán automáticamente.

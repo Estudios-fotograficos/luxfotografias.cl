@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotización de Sesión Fotográfica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top progress bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <main class="page-wrapper">
+    <header class="form-header">
+      <div class="studio-badge" id="studioBadge">Estudio Fotográfico</div>
+      <h1 id="formTitle">Cotiza tu Sesión Fotográfica</h1>
+      <p class="form-subtitle">
+        Arma tu sesión a medida en menos de 1 minuto. Selecciona tu plan, revisa lo que incluye y envíanos tu cotización directo por WhatsApp.
+      </p>
+    </header>
+
+    <form id="quoteForm" novalidate>
+      <!-- Paso 1: Tipo y motivo -->
+      <section class="form-section" data-section="1">
+        <div class="section-header">
+          <span class="step-pill">Paso 1 de 4</span>
+          <h2>Tipo y motivo de la sesión</h2>
+        </div>
+
+        <div class="field-group" data-required="true" data-field="sessionType">
+          <label class="field-label">
+            ¿Qué tipo de sesión deseas realizar? <span class="req-badge" title="Obligatorio">*</span>
+          </label>
+          <div class="visual-grid cols-3" id="sessionTypeOptions"></div>
+          <p class="error-msg" role="alert"></p>
+        </div>
+
+        <div class="field-group" data-required="true" data-field="motive">
+          <label class="field-label">
+            ¿Cuál es el motivo de la sesión? <span class="req-badge" title="Obligatorio">*</span>
+          </label>
+          <div class="chip-grid" id="motiveOptions"></div>
+          <p class="error-msg" role="alert"></p>
+
+          <!-- Mini galería dinámica del estilo seleccionado -->
+          <div class="style-gallery-panel" id="styleGalleryPanel">
+            <div class="style-gallery-header">
+              <div>
+                <span class="gallery-kicker">Mini galería de referencia</span>
+                <h3 id="galleryStyleTitle">Selecciona un motivo para ver fotos de ejemplo</h3>
+              </div>
+              <span class="gallery-count" id="galleryCount"></span>
+            </div>
+            <div class="style-gallery-grid" id="styleGalleryGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paso 2: Plan de fotos y duración -->
+      <section class="form-section" data-section="2">
+        <div class="section-header">
+          <span class="step-pill">Paso 2 de 4</span>
+          <h2>Elige tu plan y duración</h2>
+          <p class="section-desc">Cada plan incluye edición profesional y entrega digital en alta resolución.</p>
+        </div>
+
+        <div class="field-group" data-required="true" data-field="photoPlan">
+          <label class="field-label">
+            ¿Cuántas fotos quieres? <span class="req-badge" title="Obligatorio">*</span>
+          </label>
+          <div class="plan-grid" id="photoPlanOptions"></div>
+          <p class="error-msg" role="alert"></p>
+        </div>
+
+        <div class="field-group" data-required="true" data-field="duration">
+          <label class="field-label">
+            ¿Cuántas horas necesitas de fotografía? <span class="req-badge" title="Obligatorio">*</span>
+          </label>
+          <div class="option-row cols-3" id="durationOptions"></div>
+          <p class="error-msg" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- Paso 3: Adicionales y vestuario -->
+      <section class="form-section" data-section="3">
+        <div class="section-header">
+          <span class="step-pill">Paso 3 de 4</span>
+          <h2>Servicios adicionales y vestuario</h2>
+        </div>
+
+        <div class="addons-grid">
+          <div class="field-group addon-card" data-required="true" data-field="makeup">
+            <div class="addon-visual" data-visual="makeup"></div>
+            <div class="addon-body">
+              <div class="addon-title-row">
+                <label class="field-label">¿Deseas maquillaje? <span class="req-badge">*</span></label>
+                <span class="addon-price">+$50.000</span>
+              </div>
+              <p class="addon-desc">Maquillaje profesional de estudio adaptado a iluminación fotográfica.</p>
+              <div class="yesno-group" id="makeupOptions"></div>
+              <p class="error-msg" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field-group addon-card" data-required="true" data-field="hair">
+            <div class="addon-visual" data-visual="hair"></div>
+            <div class="addon-body">
+              <div class="addon-title-row">
+                <label class="field-label">¿Deseas servicio de peinado? <span class="req-badge">*</span></label>
+                <span class="addon-price">+$45.000</span>
+              </div>
+              <p class="addon-desc">Peinado profesional acorde al estilo de tu sesión.</p>
+              <div class="yesno-group" id="hairOptions"></div>
+              <p class="error-msg" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field-group addon-card" data-required="true" data-field="cake">
+            <div class="addon-visual" data-visual="cake"></div>
+            <div class="addon-body">
+              <div class="addon-title-row">
+                <label class="field-label">¿Deseas agregar torta de cumpleaños? <span class="req-badge">*</span></label>
+                <span class="addon-price">+$20.000</span>
+              </div>
+              <p class="addon-desc">Torta decorativa ideal para sesiones de cumpleaños o smash cake.</p>
+              <div class="yesno-group" id="cakeOptions"></div>
+              <p class="error-msg" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" data-required="true" data-field="outfits">
+          <label class="field-label">
+            ¿Cuántos cambios de vestuario deseas realizar durante tu sesión? <span class="req-badge">*</span>
+          </label>
+          <p class="helper-text italic">(Cada cliente debe traer su propia vestimenta.)</p>
+          <div class="option-row cols-3" id="outfitsOptions"></div>
+          <p class="error-msg" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- Paso 4: Datos y fecha -->
+      <section class="form-section" data-section="4">
+        <div class="section-header">
+          <span class="step-pill">Paso 4 de 4</span>
+          <h2>Tus datos y fecha preferida</h2>
+        </div>
+
+        <div class="inputs-grid">
+          <div class="field-group" data-required="true" data-field="fullName">
+            <label class="field-label" for="fullName">
+              ¿Cuál es tu nombre y apellido? <span class="req-badge">*</span>
+            </label>
+            <input type="text" id="fullName" name="fullName" placeholder="Ej. Camila Pérez" required />
+            <p class="error-msg" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-required="true" data-field="phone">
+            <label class="field-label" for="phone">
+              ¿Cuál es tu número telefónico (WhatsApp)? <span class="req-badge">*</span>
+            </label>
+            <input type="tel" id="phone" name="phone" placeholder="Ej. +56 9 1234 5678" required />
+            <p class="error-msg" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-required="false" data-field="email">
+            <label class="field-label" for="email">
+              ¿Cuál es tu correo electrónico? <span class="opt-tag">Opcional</span>
+            </label>
+            <input type="email" id="email" name="email" placeholder="nombre@correo.com" />
+            <p class="error-msg" role="alert"></p>
+          </div>
+
+          <div class="field-group" data-required="true" data-field="preferredDate">
+            <label class="field-label" for="preferredDate">
+              ¿Qué fecha prefieres para realizar tu sesión fotográfica? <span class="req-badge">*</span>
+            </label>
+            <input type="date" id="preferredDate" name="preferredDate" required />
+            <p class="helper-text">
+              Esta fecha será una solicitud de preferencia, no una reserva confirmada. Después coordinaremos la disponibilidad contigo.
+            </p>
+            <p class="error-msg" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field-group" data-required="true" data-field="schedule">
+          <label class="field-label">
+            ¿En qué horario prefieres realizar tu sesión fotográfica? <span class="req-badge">*</span>
+          </label>
+          <div class="option-row cols-2" id="scheduleOptions"></div>
+          <p class="error-msg" role="alert"></p>
+        </div>
+
+        <div class="field-group" data-required="false" data-field="notes">
+          <label class="field-label" for="notes">
+            ¿Tienes algún comentario o solicitud especial para tu sesión fotográfica? <span class="opt-tag">Opcional</span>
+          </label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Cuéntanos ideas de poses, colores de fondo, referencias o cualquier detalle importante..."></textarea>
+        </div>
+      </section>
+
+      <!-- Resumen incluido -->
+      <section class="summary-card" id="summaryCard" aria-live="polite">
+        <div class="summary-top">
+          <div>
+            <span class="summary-kicker">Resumen de tu cotización</span>
+            <h3 id="summaryHeadline">Selecciona tu plan para ver el detalle</h3>
+          </div>
+          <div class="summary-total-box">
+            <span class="total-label">Total estimado</span>
+            <span class="total-amount" id="summaryTotal">$ 0</span>
+          </div>
+        </div>
+        <ul class="summary-list" id="summaryList"></ul>
+      </section>
+
+      <!-- Sticky bottom bar -->
+      <div class="sticky-footer">
+        <div class="sticky-inner">
+          <div class="sticky-price">
+            <span class="sticky-label">Total de tu sesión</span>
+            <strong class="sticky-value" id="stickyTotal">$ 0</strong>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span>Enviar cotización por WhatsApp</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Confirmation modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-icon">✓</div>
+      <h3 id="modalTitle">¡Cotización lista para enviar!</h3>
+      <p class="modal-text">
+        Se abrirá WhatsApp con el detalle completo de tu sesión para que solo tengas que presionar <strong>Enviar</strong>.
+      </p>
+      <pre class="modal-preview" id="whatsappPreview"></pre>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeModalBtn">Volver a editar</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="openWhatsappBtn">
+          Abrir WhatsApp ahora →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox para ampliar fotos de la mini galería -->
+  <div class="lightbox-backdrop" id="lightboxModal" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar galería">×</button>
+    <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Siguiente foto">›</button>
+  </div>
+
+  <script src="fotos/galeria.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
