@@ -16,20 +16,20 @@ window.GALLERY_MANIFEST = {
   "estilos/boda-eclesiastica": [],
   "estilos/book-profesional": [
     "fotos/estilos/book-profesional/book-1.jpg",
-    "fotos/estilos/book-profesional/book-2.jpg",
     "fotos/estilos/book-profesional/book-3.jpg",
-    "fotos/estilos/book-profesional/book-4.jpg",
     "fotos/estilos/book-profesional/book-5.jpg",
-    "fotos/estilos/book-profesional/book-6.jpg"
+    "fotos/estilos/book-profesional/book-6.jpg",
+    "fotos/estilos/book-profesional/cumple-5.jpg"
   ],
   "estilos/boudoir": [],
   "estilos/casting-pola": [],
   "estilos/cumpleanos": [
+    "fotos/estilos/cumpleanos/book-2.jpg",
+    "fotos/estilos/cumpleanos/book-4.jpg",
     "fotos/estilos/cumpleanos/cumple-1.jpg",
     "fotos/estilos/cumpleanos/cumple-2.jpg",
     "fotos/estilos/cumpleanos/cumple-3.jpg",
-    "fotos/estilos/cumpleanos/cumple-4.jpg",
-    "fotos/estilos/cumpleanos/cumple-5.jpg"
+    "fotos/estilos/cumpleanos/cumple-4.jpg"
   ],
   "estilos/embarazo-maternidad": [],
   "estilos/fotografia-femenina": [],

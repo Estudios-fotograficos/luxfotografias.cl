@@ -71,7 +71,10 @@ const DATA = {
         "1 hora de sesión · 1 vestuario incluido",
         "Entrega en máximo 7 días tras selección",
       ],
-      image: "fotos/estilos/cumpleanos/cumple-3.jpg",
+      image: getFirstPhotoOrFallback(
+        "estilos/cumpleanos",
+        makePlaceholderPhoto("Plan 5 Fotos", "#27272a", "#52525b", "✨")
+      ),
     },
     {
       id: "10 Fotografías",
@@ -85,7 +88,10 @@ const DATA = {
         "1 hora de sesión · 1 vestuario incluido",
         "Entrega en máximo 7 días tras selección",
       ],
-      image: "fotos/estilos/book-profesional/book-1.jpg",
+      image: getFirstPhotoOrFallback(
+        "estilos/book-profesional",
+        makePlaceholderPhoto("Plan 10 Fotos", "#1d4ed8", "#1e40af", "🔥")
+      ),
     },
     {
       id: "20 Fotografías",
@@ -99,7 +105,10 @@ const DATA = {
         "1 hora de sesión · 2 vestuarios incluidos",
         "Entrega prioritaria en 48h tras selección",
       ],
-      image: "fotos/estilos/book-profesional/book-4.jpg",
+      image:
+        getFolderPhotos("estilos/book-profesional")[1] ||
+        getFolderPhotos("estilos/cumpleanos")[1] ||
+        makePlaceholderPhoto("Plan 20 Fotos", "#6d28d9", "#4c1d95", "👑"),
     },
   ],
 
