@@ -5,8 +5,8 @@
  * y las rutas de tus fotos reales en la carpeta `assets/` cuando las tengas.
  */
 const STUDIO_CONFIG = {
-  studioName: "Estudio Fotográfico Express",
-  whatsappNumber: "56912345678", // Ej: 56912345678 (Chile) o 573001234567 (Colombia)
+  studioName: "LUX ESTUDIO",
+  whatsappNumber: "56912345678", // Reemplazar con el número de WhatsApp de LUX ESTUDIO (ej: 56912345678)
   currencySymbol: "$",
 };
 
@@ -48,24 +48,8 @@ const DATA = {
       letter: "A",
       tag: "Estudio",
       folder: "tipos/estudio",
-      desc: "Iluminación profesional, fondos y ambiente climatizado.",
+      desc: "Sesión en estudio profesional con iluminación controlada, fondos y asesoría de poses.",
       image: getFirstPhotoOrFallback("tipos/estudio", makePlaceholderPhoto("Sesión en Estudio", "#1e293b", "#334155", "📸")),
-    },
-    {
-      id: "Exteriores",
-      letter: "B",
-      tag: "Aire libre",
-      folder: "tipos/exteriores",
-      desc: "Luz natural en locación urbana, parque o playa.",
-      image: getFirstPhotoOrFallback("tipos/exteriores", makePlaceholderPhoto("Sesión en Exteriores", "#0f4c5c", "#2a6f97", "🌿")),
-    },
-    {
-      id: "Evento social",
-      letter: "C",
-      tag: "Eventos",
-      folder: "tipos/evento-social",
-      desc: "Cobertura de celebraciones, cumpleaños y bodas.",
-      image: getFirstPhotoOrFallback("tipos/evento-social", makePlaceholderPhoto("Evento Social", "#4a1942", "#893168", "🥂")),
     },
   ],
 
@@ -82,8 +66,12 @@ const DATA = {
       tag: "Básico",
       popular: false,
       includedOutfits: "1 Cambio.",
-      includes: ["5 fotos editadas en alta resolución", "1 cambio de vestuario incluido", "Entrega digital rápida"],
-      image: makePlaceholderPhoto("Plan 5 Fotos", "#27272a", "#52525b", "✨"),
+      includes: [
+        "5 fotos editadas en alta resolución",
+        "1 hora de sesión · 1 vestuario incluido",
+        "Entrega en máximo 7 días tras selección",
+      ],
+      image: "fotos/estilos/cumpleanos/cumple-3.jpg",
     },
     {
       id: "10 Fotografías",
@@ -92,39 +80,33 @@ const DATA = {
       tag: "Express 50k",
       popular: true,
       includedOutfits: "1 Cambio.",
-      includes: ["10 fotos editadas en alta resolución", "1 cambio de vestuario incluido", "Dirección de poses + entrega en 48h"],
-      image: makePlaceholderPhoto("Plan 10 Fotos Express", "#1d4ed8", "#1e40af", "🔥"),
+      includes: [
+        "10 fotos editadas en alta resolución",
+        "1 hora de sesión · 1 vestuario incluido",
+        "Entrega en máximo 7 días tras selección",
+      ],
+      image: "fotos/estilos/book-profesional/book-1.jpg",
     },
     {
       id: "20 Fotografías",
       letter: "C",
       price: 60000,
-      tag: "Completo",
+      tag: "Entrega 48h",
       popular: false,
       includedOutfits: "2 Cambios.",
-      includes: ["20 fotos editadas en alta resolución", "2 cambios de vestuario incluidos", "Prioridad en entrega digital"],
-      image: makePlaceholderPhoto("Plan 20 Fotos", "#6d28d9", "#4c1d95", "👑"),
+      includes: [
+        "20 fotos editadas en alta resolución",
+        "1 hora de sesión · 2 vestuarios incluidos",
+        "Entrega prioritaria en 48h tras selección",
+      ],
+      image: "fotos/estilos/book-profesional/book-4.jpg",
     },
-  ],
-
-  durations: [
-    { id: "1 hora incluida", letter: "A", price: 0, label: "1 hora", sub: "Incluida" },
-    { id: "2 horas", letter: "B", price: 15000, label: "2 horas", sub: "+$ 15.000" },
-    { id: "3 horas", letter: "C", price: 30000, label: "3 horas", sub: "+$ 30.000" },
   ],
 
   addons: {
     makeup: {
       price: 50000,
-      image: getFirstPhotoOrFallback("adicionales/maquillaje", makePlaceholderPhoto("Maquillaje", "#7f1d1d", "#be123c", "💄")),
-    },
-    hair: {
-      price: 45000,
-      image: getFirstPhotoOrFallback("adicionales/peinado", makePlaceholderPhoto("Peinado", "#78350f", "#b45309", "💇‍♀️")),
-    },
-    cake: {
-      price: 20000,
-      image: getFirstPhotoOrFallback("adicionales/torta", makePlaceholderPhoto("Torta", "#831843", "#db2777", "🎂")),
+      image: getFirstPhotoOrFallback("adicionales/maquillaje", makePlaceholderPhoto("Maquillaje y Peinado", "#7f1d1d", "#be123c", "💄")),
     },
   },
 
@@ -132,6 +114,12 @@ const DATA = {
     { id: "1 Cambio.", letter: "A", label: "1 Cambio" },
     { id: "2 Cambios.", letter: "B", label: "2 Cambios" },
     { id: "3 Cambios.", letter: "C", label: "3 Cambios" },
+  ],
+
+  outfitSources: [
+    { id: "Del cliente", letter: "A", label: "Del cliente" },
+    { id: "Del estudio", letter: "B", label: "Del estudio" },
+    { id: "Asesoría por WhatsApp", letter: "C", label: "Asesoría por WhatsApp" },
   ],
 
   schedules: [
@@ -143,14 +131,12 @@ const DATA = {
 };
 
 const state = {
-  sessionType: null,
+  sessionType: "Estudio fotográfico",
   motive: null,
   photoPlan: null,
-  duration: null,
   makeup: null,
-  hair: null,
-  cake: null,
   outfits: null,
+  outfitSource: null,
   schedule: null,
 };
 
@@ -182,6 +168,9 @@ function renderAllOptions() {
       </div>
     `;
     btn.addEventListener("click", () => selectField("sessionType", item.id, sessionContainer, btn));
+    if (item.id === state.sessionType) {
+      btn.classList.add("selected");
+    }
     sessionContainer.appendChild(btn);
   });
 
@@ -240,22 +229,9 @@ function renderAllOptions() {
     planContainer.appendChild(btn);
   });
 
-  // 4. Horas
-  const durationContainer = document.getElementById("durationOptions");
-  DATA.durations.forEach((dur) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "choice-btn";
-    btn.innerHTML = `<span class="letter-badge">${dur.letter}</span><span>${dur.label}</span><span class="choice-sub">${dur.sub}</span>`;
-    btn.addEventListener("click", () => selectField("duration", dur, durationContainer, btn));
-    durationContainer.appendChild(btn);
-  });
-
-  // 5. Adicionales (visual + Si/No)
+  // 4. Adicional: Maquillaje con peinado incluido (visual + Si/No)
   [
     { key: "makeup", containerId: "makeupOptions", visualKey: "makeup" },
-    { key: "hair", containerId: "hairOptions", visualKey: "hair" },
-    { key: "cake", containerId: "cakeOptions", visualKey: "cake" },
   ].forEach(({ key, containerId, visualKey }) => {
     const visualEl = document.querySelector(`[data-visual="${visualKey}"]`);
     visualEl.style.backgroundImage = `url("${DATA.addons[key].image}")`;
@@ -274,7 +250,7 @@ function renderAllOptions() {
     });
   });
 
-  // 6. Vestuario
+  // 5. Vestuario (cantidad + procedencia)
   const outfitsContainer = document.getElementById("outfitsOptions");
   DATA.outfits.forEach((item) => {
     const btn = document.createElement("button");
@@ -284,6 +260,17 @@ function renderAllOptions() {
     btn.innerHTML = `<span class="letter-badge">${item.letter}</span><span>${item.label}</span>`;
     btn.addEventListener("click", () => selectField("outfits", item.id, outfitsContainer, btn));
     outfitsContainer.appendChild(btn);
+  });
+
+  const outfitSourceContainer = document.getElementById("outfitSourceOptions");
+  DATA.outfitSources.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice-btn";
+    btn.dataset.value = item.id;
+    btn.innerHTML = `<span class="letter-badge">${item.letter}</span><span>${item.label}</span>`;
+    btn.addEventListener("click", () => selectField("outfitSource", item.id, outfitSourceContainer, btn));
+    outfitSourceContainer.appendChild(btn);
   });
 
   // 7. Horarios
@@ -403,10 +390,7 @@ function setError(group, message) {
 function calculateTotal() {
   let total = 0;
   if (state.photoPlan) total += state.photoPlan.price;
-  if (state.duration) total += state.duration.price;
   if (state.makeup === true) total += DATA.addons.makeup.price;
-  if (state.hair === true) total += DATA.addons.hair.price;
-  if (state.cake === true) total += DATA.addons.cake.price;
   return total;
 }
 
@@ -425,11 +409,14 @@ function updateTotalsAndProgress() {
   if (state.sessionType) items.push(["Tipo de sesión", state.sessionType]);
   if (state.motive) items.push(["Motivo", state.motive]);
   if (state.photoPlan) items.push(["Plan", `${state.photoPlan.id} (${formatCLP(state.photoPlan.price)})`]);
-  if (state.duration) items.push(["Duración", state.duration.id]);
-  if (state.makeup !== null) items.push(["Maquillaje", state.makeup ? `Sí (${formatCLP(DATA.addons.makeup.price)})` : "No"]);
-  if (state.hair !== null) items.push(["Peinado", state.hair ? `Sí (${formatCLP(DATA.addons.hair.price)})` : "No"]);
-  if (state.cake !== null) items.push(["Torta", state.cake ? `Sí (${formatCLP(DATA.addons.cake.price)})` : "No"]);
-  if (state.outfits) items.push(["Vestuario", state.outfits]);
+  items.push(["Duración", "1 hora incluida"]);
+  if (state.makeup !== null) {
+    items.push(["Maquillaje + peinado", state.makeup ? `Sí (${formatCLP(DATA.addons.makeup.price)})` : "No"]);
+  }
+  if (state.outfits) {
+    const srcText = state.outfitSource ? ` (${state.outfitSource})` : "";
+    items.push(["Vestuario", `${state.outfits}${srcText}`]);
+  }
   if (state.schedule) items.push(["Horario", state.schedule]);
 
   summaryHeadline.textContent = state.photoPlan
@@ -440,15 +427,12 @@ function updateTotalsAndProgress() {
     .map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`)
     .join("");
 
-  // Progreso (12 campos obligatorios)
+  // Progreso (9 campos obligatorios)
   const requiredFields = [
     state.sessionType !== null,
     state.motive !== null,
     state.photoPlan !== null,
-    state.duration !== null,
     state.makeup !== null,
-    state.hair !== null,
-    state.cake !== null,
     state.outfits !== null,
     document.getElementById("fullName").value.trim().length > 0,
     document.getElementById("phone").value.trim().length > 0,
@@ -467,10 +451,7 @@ function validateForm() {
     { field: "sessionType", valid: state.sessionType !== null, msg: "Selecciona el tipo de sesión." },
     { field: "motive", valid: state.motive !== null, msg: "Selecciona el motivo de la sesión." },
     { field: "photoPlan", valid: state.photoPlan !== null, msg: "Elige un plan de fotografías." },
-    { field: "duration", valid: state.duration !== null, msg: "Selecciona cuántas horas necesitas." },
-    { field: "makeup", valid: state.makeup !== null, msg: "Indica si deseas maquillaje." },
-    { field: "hair", valid: state.hair !== null, msg: "Indica si deseas peinado." },
-    { field: "cake", valid: state.cake !== null, msg: "Indica si deseas torta." },
+    { field: "makeup", valid: state.makeup !== null, msg: "Indica si deseas maquillaje con peinado incluido." },
     { field: "outfits", valid: state.outfits !== null, msg: "Selecciona los cambios de vestuario." },
     {
       field: "fullName",
@@ -526,13 +507,11 @@ function buildWhatsappMessage() {
     `• *Tipo:* ${state.sessionType}`,
     `• *Motivo:* ${state.motive}`,
     `• *Plan:* ${state.photoPlan.id} (${formatCLP(state.photoPlan.price)})`,
-    `• *Duración:* ${state.duration.id}`,
-    `• *Vestuario:* ${state.outfits}`,
+    `• *Duración:* 1 hora incluida`,
+    `• *Vestuario:* ${state.outfits}${state.outfitSource ? ` (${state.outfitSource})` : ""}`,
     "",
     `✨ *Adicionales*`,
-    `• *Maquillaje:* ${state.makeup ? `Sí (${formatCLP(DATA.addons.makeup.price)})` : "No"}`,
-    `• *Peinado:* ${state.hair ? `Sí (${formatCLP(DATA.addons.hair.price)})` : "No"}`,
-    `• *Torta:* ${state.cake ? `Sí (${formatCLP(DATA.addons.cake.price)})` : "No"}`,
+    `• *Maquillaje con peinado incluido:* ${state.makeup ? `Sí (${formatCLP(DATA.addons.makeup.price)})` : "No"}`,
     "",
     `📅 *Preferencia de agenda*`,
     `• *Fecha:* ${preferredDate}`,

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cotización de Sesión Fotográfica</title>
+  <title>LUX ESTUDIO — Cotiza tu Sesión Fotográfica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -17,10 +17,16 @@
 
   <main class="page-wrapper">
     <header class="form-header">
-      <div class="studio-badge" id="studioBadge">Estudio Fotográfico</div>
-      <h1 id="formTitle">Cotiza tu Sesión Fotográfica</h1>
+      <div class="brand-lockup">
+        <img src="fotos/logo-lux.jpg" alt="LUX ESTUDIO" class="brand-logo" />
+        <div class="brand-meta">
+          <div class="studio-badge" id="studioBadge">LUX ESTUDIO</div>
+          <a href="https://www.instagram.com/luxfotografias.cl/" target="_blank" rel="noopener noreferrer" class="ig-handle">@luxfotografias.cl · Santiago, Chile</a>
+        </div>
+      </div>
+      <h1 id="formTitle">Un espacio para celebrar quién eres.</h1>
       <p class="form-subtitle">
-        Arma tu sesión a medida en menos de 1 minuto. Selecciona tu plan, revisa lo que incluye y envíanos tu cotización directo por WhatsApp.
+        Cotiza tu sesión de <strong>Cumpleaños</strong> o <strong>Book</strong> en menos de 1 minuto. Elige tu plan, revisa nuestras fotos de referencia y envíanos tu solicitud directo por WhatsApp.
       </p>
     </header>
 
@@ -34,9 +40,9 @@
 
         <div class="field-group" data-required="true" data-field="sessionType">
           <label class="field-label">
-            ¿Qué tipo de sesión deseas realizar? <span class="req-badge" title="Obligatorio">*</span>
+            Tipo de sesión <span class="req-badge" title="Obligatorio">*</span>
           </label>
-          <div class="visual-grid cols-3" id="sessionTypeOptions"></div>
+          <div class="visual-grid" id="sessionTypeOptions"></div>
           <p class="error-msg" role="alert"></p>
         </div>
 
@@ -61,12 +67,12 @@
         </div>
       </section>
 
-      <!-- Paso 2: Plan de fotos y duración -->
+      <!-- Paso 2: Plan de fotos -->
       <section class="form-section" data-section="2">
         <div class="section-header">
           <span class="step-pill">Paso 2 de 4</span>
-          <h2>Elige tu plan y duración</h2>
-          <p class="section-desc">Cada plan incluye edición profesional y entrega digital en alta resolución.</p>
+          <h2>Elige tu plan</h2>
+          <p class="section-desc">Todos los planes incluyen <strong>1 hora de sesión en estudio</strong>, edición profesional y entrega digital en alta resolución.</p>
         </div>
 
         <div class="field-group" data-required="true" data-field="photoPlan">
@@ -77,12 +83,8 @@
           <p class="error-msg" role="alert"></p>
         </div>
 
-        <div class="field-group" data-required="true" data-field="duration">
-          <label class="field-label">
-            ¿Cuántas horas necesitas de fotografía? <span class="req-badge" title="Obligatorio">*</span>
-          </label>
-          <div class="option-row cols-3" id="durationOptions"></div>
-          <p class="error-msg" role="alert"></p>
+        <div class="included-duration-banner">
+          <span>⏱️ <strong>Duración de la sesión:</strong> 1 hora incluida (no modificable) · <em>Los plazos de entrega aplican después de seleccionar tus fotos finales.</em></span>
         </div>
       </section>
 
@@ -98,37 +100,11 @@
             <div class="addon-visual" data-visual="makeup"></div>
             <div class="addon-body">
               <div class="addon-title-row">
-                <label class="field-label">¿Deseas maquillaje? <span class="req-badge">*</span></label>
+                <label class="field-label">¿Deseas maquillaje con peinado incluido? <span class="req-badge">*</span></label>
                 <span class="addon-price">+$50.000</span>
               </div>
-              <p class="addon-desc">Maquillaje profesional de estudio adaptado a iluminación fotográfica.</p>
+              <p class="addon-desc">Maquillaje profesional de estudio + peinado incluido, adaptado a iluminación fotográfica.</p>
               <div class="yesno-group" id="makeupOptions"></div>
-              <p class="error-msg" role="alert"></p>
-            </div>
-          </div>
-
-          <div class="field-group addon-card" data-required="true" data-field="hair">
-            <div class="addon-visual" data-visual="hair"></div>
-            <div class="addon-body">
-              <div class="addon-title-row">
-                <label class="field-label">¿Deseas servicio de peinado? <span class="req-badge">*</span></label>
-                <span class="addon-price">+$45.000</span>
-              </div>
-              <p class="addon-desc">Peinado profesional acorde al estilo de tu sesión.</p>
-              <div class="yesno-group" id="hairOptions"></div>
-              <p class="error-msg" role="alert"></p>
-            </div>
-          </div>
-
-          <div class="field-group addon-card" data-required="true" data-field="cake">
-            <div class="addon-visual" data-visual="cake"></div>
-            <div class="addon-body">
-              <div class="addon-title-row">
-                <label class="field-label">¿Deseas agregar torta de cumpleaños? <span class="req-badge">*</span></label>
-                <span class="addon-price">+$20.000</span>
-              </div>
-              <p class="addon-desc">Torta decorativa ideal para sesiones de cumpleaños o smash cake.</p>
-              <div class="yesno-group" id="cakeOptions"></div>
               <p class="error-msg" role="alert"></p>
             </div>
           </div>
@@ -136,11 +112,18 @@
 
         <div class="field-group" data-required="true" data-field="outfits">
           <label class="field-label">
-            ¿Cuántos cambios de vestuario deseas realizar durante tu sesión? <span class="req-badge">*</span>
+            ¿Cuántos cambios de vestuario deseas realizar? (Del cliente o del estudio) <span class="req-badge">*</span>
           </label>
-          <p class="helper-text italic">(Cada cliente debe traer su propia vestimenta.)</p>
+          <p class="helper-text italic">Vestuario disponible del cliente o del estudio. Por WhatsApp te damos recomendaciones según tu estilo y talla.</p>
           <div class="option-row cols-3" id="outfitsOptions"></div>
           <p class="error-msg" role="alert"></p>
+        </div>
+
+        <div class="field-group" data-required="false" data-field="outfitSource">
+          <label class="field-label">
+            ¿De dónde será el vestuario? <span class="opt-tag">Opcional</span>
+          </label>
+          <div class="option-row cols-3" id="outfitSourceOptions"></div>
         </div>
       </section>
 
